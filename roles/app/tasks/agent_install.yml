@@ -1,0 +1,12 @@
+---
+
+- name: remove openjdk package
+  apt:
+    name: openjdk*
+    state: absent
+  become: yes
+
+- name: Copy {{ openjdk_filename }}
+  copy:
+    src: "{{ path.source.directory}}/{{ openjdk_filename }}"
+    dest: "/tmp/{{ openjdk_filename }}"

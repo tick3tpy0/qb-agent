@@ -1,0 +1,17 @@
+---
+
+- hosts: local
+  no_log: false
+  tasks:
+  - import_tasks:roles/app/tasks/agent_download.yml
+    tags: ['agent_download']
+  
+- hosts: "{{ taget_host_name }}"
+  gather_facts: no
+  tasks:
+  - import_tasks: roles/app/tasks/agent_install.yml
+    tags: ['agent_install']
+  - import_tasks: roles/app/tasks/agent_start.yml
+    tags: ['agent_start']
+  - import_tasks: roles/app/tasks/agent_stop.yml
+    tags: ['agent_stop']

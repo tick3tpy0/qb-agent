@@ -1,0 +1,7 @@
+---
+
+- name: Download OpenJDK file from a repository
+  command: curl -O {{ url }}/repository/{{ download_path }}/{{ openjdk_filename }}
+  args:
+    chdir: "{{ path.source.directory}}"
+    warn: False
